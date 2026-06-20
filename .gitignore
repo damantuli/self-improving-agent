@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+venv/
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Dynamic Agent Data
+db/logs.json
+run_workspace.py

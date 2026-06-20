@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Improving Coder Dashboard</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- PrismJS for code syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i data-lucide="cpu" class="logo-icon animate-pulse"></i>
+                    <h1>ANTIGRAVITY<span>_CODER</span></h1>
+                </div>
+                <div class="status-badge" id="status-badge">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="status-text">Idle</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="start-btn" class="btn btn-primary">
+                    <i data-lucide="play" class="btn-icon"></i> Start Learning Loop
+                </button>
+                <button id="stop-btn" class="btn btn-danger hidden">
+                    <i data-lucide="square" class="btn-icon"></i> Stop Coder
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-wrapper success">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Success Rate</span>
+                    <h2 class="stat-val" id="stat-success-rate">0%</h2>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="success-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper info">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Tasks Completed</span>
+                    <h2 class="stat-val" id="stat-tasks-completed">0 / 0</h2>
+                    <span class="stat-subtext" id="stat-tasks-details">No runs recorded yet</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper warning">
+                    <i data-lucide="award"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Acquired Skills</span>
+                    <h2 class="stat-val" id="stat-skills-count">0</h2>
+                    <span class="stat-subtext" id="stat-skills-list">Skill Library empty</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper secondary">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">System State</span>
+                    <h2 class="stat-val" id="stat-system-state">v1.0.0</h2>
+                    <span class="stat-subtext">Gemini-3.5-Flash</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Side: Task Queue and Logs -->
+            <div class="grid-col grid-left">
+                
+                <!-- Task Queue -->
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i data-lucide="list-todo"></i>
+                            <h3>Task Execution Queue</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="task-list" id="task-list">
+                            <!-- Tasks will be injected here -->
+                            <div class="empty-state">
+                                <i data-lucide="info" class="empty-icon"></i>
+                                <p>Click "Start Learning Loop" to initialize tasks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Monologue Console -->
+                <div class="card glass-card terminal-card flex-grow">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i data-lucide="terminal" class="terminal-icon"></i>
+                            <h3>Live Agent Thoughts & Terminal Output</h3>
+                        </div>
+                        <div class="terminal-actions">
+                            <button id="clear-console-btn" class="btn btn-small btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                    <div class="card-body terminal-body" id="terminal-body">
+                        <div class="terminal-welcome">
+                            <p class="console-info">> Local AI Learning Loop ready.</p>
+                            <p class="console-info">> Waiting for user to run self-improvement task chain...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Skills Library and Prompts -->
+            <div class="grid-col grid-right">
+                
+                <!-- Skills Library -->
+                <div class="card glass-card flex-half">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <i data-lucide="library"></i>
+                            <h3>Skill Library (Reusable Code)</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="skills-grid" id="skills-grid">
+                            <!-- Skills will be dynamically injected here -->
+                            <div class="empty-state">
+                                <p>No skills acquired yet. Once a task succeeds, reusable components will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evolving System Instructions & Prompt Diff -->
+                <div class="card glass-card flex-half">
+                    <div class="card-header">
+                        <div class="header-tabs">
+                            <button class="tab-btn active" data-tab="tab-prompt">Evolving Prompt</button>
+                            <button class="tab-btn" data-tab="tab-diff">Prompt Optimization Diff</button>
+                        </div>
+                    </div>
+                    <div class="card-body tab-content-wrapper">
+                        
+                        <!-- System Instructions Tab -->
+                        <div class="tab-content active" id="tab-prompt">
+                            <div class="prompt-viewer">
+                                <pre><code class="language-markdown" id="prompt-content">Loading system instructions...</code></pre>
+                            </div>
+                        </div>
+                        
+                        <!-- Diff Tab -->
+                        <div class="tab-content" id="tab-diff">
+                            <div class="diff-viewer">
+                                <pre class="diff-pre"><code class="diff-code" id="diff-content">No optimization runs performed yet. Check here after tasks finish to see how the agent updated its instructions.</code></pre>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal to inspect task detail or skill code -->
+    <div class="modal hidden" id="detail-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Details</h3>
+                <button id="modal-close" class="modal-close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-text-content"></div>
+                <div class="code-wrapper hidden" id="modal-code-wrapper">
+                    <pre><code class="language-python" id="modal-code-content"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

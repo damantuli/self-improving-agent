@@ -1,0 +1,76 @@
+[
+  {
+    "id": "task_1",
+    "name": "Parse Varied Date Formats",
+    "description": "Write a function `parse_date(date_str: str) -> str` that accepts date strings in three formats: 'YYYY-MM-DD', 'DD/MM/YYYY', and 'Month DD, YYYY' (e.g. 'January 15, 2023'), and converts them into a standard ISO string 'YYYY-MM-DD'. If the format is invalid or cannot be parsed, return an empty string. Do not import third-party libraries; only standard library python is allowed.",
+    "entrypoint": "parse_date",
+    "tests": [
+      {
+        "code": "assert parse_date('2023-05-12') == '2023-05-12'"
+      },
+      {
+        "code": "assert parse_date('25/12/2022') == '2022-12-25'"
+      },
+      {
+        "code": "assert parse_date('October 31, 2021') == '2021-10-31'"
+      },
+      {
+        "code": "assert parse_date('Invalid Date') == ''"
+      }
+    ]
+  },
+  {
+    "id": "task_2",
+    "name": "Format Currency Numbers",
+    "description": "Write a function `format_currency(amount: float, currency_symbol: str = '$') -> str` that formats a float into a currency string. It must include: a thousands separator (comma), exactly two decimal places, and the currency symbol. If amount is negative, format it with a minus sign before the symbol (e.g. -$1,234.56).",
+    "entrypoint": "format_currency",
+    "tests": [
+      {
+        "code": "assert format_currency(1234567.89) == '$1,234,567.89'"
+      },
+      {
+        "code": "assert format_currency(99.0) == '$99.00'"
+      },
+      {
+        "code": "assert format_currency(-1000.5) == '-$1,000.50'"
+      },
+      {
+        "code": "assert format_currency(0.0, '€') == '€0.00'"
+      }
+    ]
+  },
+  {
+    "id": "task_3",
+    "name": "Regex Email Validator",
+    "description": "Write a function `is_valid_email(email: str) -> bool` that validates if a string is a valid email address using a regular expression. It must check for standard email formats: alphanumeric username, '@' symbol, domain name, and a 2-6 character top-level domain.",
+    "entrypoint": "is_valid_email",
+    "tests": [
+      {
+        "code": "assert is_valid_email('test.user@domain.com') is True"
+      },
+      {
+        "code": "assert is_valid_email('invalid-email@') is False"
+      },
+      {
+        "code": "assert is_valid_email('@domain.org') is False"
+      },
+      {
+        "code": "assert is_valid_email('hello@sub.domain.co.uk') is True"
+      }
+    ]
+  },
+  {
+    "id": "task_4",
+    "name": "Compound User Profile Parser",
+    "description": "Write a function `parse_user_profile(raw_profile: dict) -> dict` that cleans a raw user profile. The raw dictionary contains keys: 'raw_email', 'raw_dob' (date of birth), and 'raw_salary' (float). Your function must return a dictionary with keys: 'email_valid' (bool), 'dob_iso' (str), and 'salary_formatted' (str). CRITICAL: You must import and reuse the skills you previously developed: `is_valid_email`, `parse_date`, and `format_currency`. The import statements should import directly from the skills library (e.g. `from skills.is_valid_email import is_valid_email`). If an import fails or a skill is missing, write a fallback logic.",
+    "entrypoint": "parse_user_profile",
+    "tests": [
+      {
+        "code": "profile = {'raw_email': 'alice@wonderland.com', 'raw_dob': '12/04/1995', 'raw_salary': 85000.5}\nres = parse_user_profile(profile)\nassert res['email_valid'] is True\nassert res['dob_iso'] == '1995-04-12'\nassert res['salary_formatted'] == '$85,000.50'"
+      },
+      {
+        "code": "profile = {'raw_email': 'bad_email', 'raw_dob': 'Invalid Date', 'raw_salary': -150.0}\nres = parse_user_profile(profile)\nassert res['email_valid'] is False\nassert res['dob_iso'] == ''\nassert res['salary_formatted'] == '-$150.00'"
+      }
+    ]
+  }
+]
